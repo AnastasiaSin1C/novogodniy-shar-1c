@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Шар предсказаний 1Сника</title>
+<meta name="description" content="Задайте вопрос и узнайте, что ждёт вашу конфигурацию">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:32px 16px;background:#ffd633;color:#1d1a14;font-family:'Golos Text',system-ui,sans-serif;text-align:center}
+h1{font:700 clamp(1.6rem,6vw,2.6rem)/1.2 'Unbounded',sans-serif;max-width:16ch}
+p.lead{margin-top:12px;font-size:1.05rem}
+.ball{font-family:inherit;--s:min(340px,84vw);width:var(--s);height:var(--s);border:0;border-radius:50%;cursor:pointer;position:relative;background:radial-gradient(circle at 32% 26%,#5a5a62 0,#1c1c21 32%,#050506 75%);box-shadow:0 28px 40px -14px rgba(70,40,0,.55),inset -12px -16px 40px #000}
+.win{position:absolute;inset:17%;border-radius:50%;background:radial-gradient(circle,#10165c,#05061a 72%);box-shadow:inset 0 6px 18px #000,0 0 0 6px #111115;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tri{position:absolute;inset:0;background:#2735c4;clip-path:polygon(50% 100%,3% 20%,97% 20%);transition:opacity .4s,transform .4s}
+.ans{position:relative;color:#fff;font-weight:600;font-size:calc(var(--s)*.042);line-height:1.25;width:66%;margin-top:-8%;transition:opacity .4s,transform .4s;hyphens:manual}
+.eight{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+.eight span{width:62%;aspect-ratio:1;border-radius:50%;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;font:700 calc(var(--s)*.14) 'Unbounded',sans-serif}
+.idle .eight{display:flex}.idle .tri,.idle .ans{display:none}
+.shake{animation:shake .9s ease-in-out}
+.shake .tri,.shake .ans{opacity:0;transform:scale(.6)}
+@keyframes shake{15%{transform:translate(-16px,4px) rotate(-9deg)}30%{transform:translate(15px,-6px) rotate(8deg)}45%{transform:translate(-13px,-3px) rotate(-7deg)}60%{transform:translate(11px,5px) rotate(5deg)}80%{transform:translate(-5px,0) rotate(-2deg)}}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{font:600 1rem 'Golos Text',sans-serif;padding:14px 24px;border-radius:999px;border:2px solid #1d1a14;cursor:pointer;background:transparent;color:#1d1a14}
+.btn.main{background:#c4161c;border-color:#c4161c;color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:4px solid #2735c4;outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Шар предсказаний 1Сника</h1>
+  <p class="lead">Загадайте вопрос и нажмите на шар</p>
+</header>
+<button class="ball idle" id="ball" aria-label="Встряхнуть шар">
+  <span class="win">
+    <span class="tri"></span>
+    <span class="ans" id="ans"></span>
+    <span class="eight"><span>8</span></span>
+  </span>
+</button>
+<div class="row">
+  <button class="btn main" id="ask">Узнать судьбу</button>
+  <button class="btn" id="copy" disabled>Скопировать</button>
+</div>
+<div class="sr" role="status" id="live"></div>
+<script>
+const list=[
+"Релиз пройдёт гладко. Но не ваш",
+"Платформа говорит: «Поле объекта не обнаружено»",
+"Да, после обновления конфы",
+"Нет. Сначала сделайте копию базы",
+"Заказчик хочет «одну кнопочку»",
+"Это типовое поведение",
+"Перепроведите и спросите снова",
+"Звёзды в монопольном режиме",
+"Да, если почистить кэш",
+"ТЗ изменится через 5 минут",
+"Ждите: идёт реструктуризация",
+"Бухгалтер уже идёт к вам",
+"Запрос в цикле вам это припомнит",
+"Отладчик покажет, что всё работает",
+"У меня на копии всё работает",
+"Премия придёт после закрытия месяца",
+"Виноваты права доступа",
+"Ответ снят с поддержки",
+"Конфликт блокировок. Подождите",
+"Вас ждёт доработка на выходных",
+"Свёртка базы очистит карму",
+"Да. Без единого замечания EDT",
+"Остатки не сойдутся на копейку",
+"Спросите того, кто это писал. Это вы",
+"Обмен встал. Судьба тоже",
+"Всё получится с третьего перепроведения",
+"31 декабря вам позвонят",
+"Знаки указывают на РЛС",
+"Это не баг, это нетиповая",
+"Сегодня обновлять нельзя"
+];
+const $=id=>document.getElementById(id);
+const ball=$('ball'),ans=$('ans'),ask=$('ask'),copy=$('copy'),live=$('live');
+let bag=[],current='',busy=false;
+function next(){
+  if(!bag.length)bag=list.filter(x=>x!==current);
+  return bag.splice(Math.floor(Math.random()*bag.length),1)[0];
+}
+function shake(){
+  if(busy)return;busy=true;
+  ball.classList.remove('idle','shake');void ball.offsetWidth;ball.classList.add('shake');
+  live.textContent='';copy.disabled=true;copy.textContent='Скопировать';
+  setTimeout(()=>{
+    current=next();ans.textContent=current;
+    ball.classList.remove('shake');live.textContent=current;
+    ask.textContent='Спросить ещё раз';copy.disabled=false;busy=false;
+  },900);
+}
+ball.onclick=ask.onclick=shake;
+copy.onclick=async()=>{
+  const t='Шар предсказаний 1Сника: '+current;
+  let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){
+    const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();
+    ok=document.execCommand('copy');a.remove();
+  }
+  copy.textContent=ok?'Скопировано':'Не удалось скопировать';
+};
+</script>
+</body>
+</html>
