@@ -22,14 +22,16 @@ canvas{position:absolute;left:7.5%;top:2.04%;width:85%;aspect-ratio:1;border-rad
 .btn{font:600 1rem 'Golos Text',sans-serif;padding:13px 22px;border-radius:999px;border:2px solid #f3cf7a;background:transparent;color:#fff6e0;cursor:pointer}
 .btn.main{background:#f3cf7a;color:#3b2204}
 .btn:active{transform:translateY(1px)}
-.btn:disabled{opacity:.5;cursor:default}
-button:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:24px}
+button:focus-visible{outline:3px solid #b5121b;outline-offset:4px;border-radius:24px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (prefers-reduced-motion:reduce){.shake{animation:none}}
-</style>
+body{background:#f7e27a;color:#333;padding:16px}h1{font:600 clamp(1.3rem,5vw,1.7rem)/1.2 'Golos Text';color:#b5121b}
+.f{width:min(560px,100%);background:#fffdf3;border:1px solid #c9ac3a;border-radius:6px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 8px 28px rgba(110,80,0,.28);overflow:hidden}
+.t{width:100%;background:#ffdf3d;padding:9px 14px;text-align:left;font-weight:600;display:flex;gap:10px;align-items:center;border-bottom:1px solid #c9ac3a}.t i{width:14px;height:14px;border-radius:50%;background:#d3161f}.t button{margin:-8px -10px -8px auto;width:40px;height:40px;border:0;background:none;color:inherit;font-size:22px;line-height:1;cursor:pointer}
+.lead{font-size:1rem}.globe{--w:min(360px,80vw)}.btn{border-radius:5px;border:1px solid #b9b08a;color:#333;background:#fff;padding:11px 18px}.btn.main{background:#ffdf3d;border-color:#c9a400;color:#333}.m{width:100%;border-top:1px solid #dccb85;background:#fff9dc;text-align:left;padding:10px 14px;font-size:14px;line-height:1.45}</style>
 </head>
 <body>
-<header>
+<main class="f"><div class="t"><i></i>Предсказание (создание) *<button id="x" aria-label="Закрыть">×</button></div><header>
   <h1>Новогодний шар 1Сника</h1>
   <p class="lead">Встряхните шар и узнайте, что вас ждёт</p>
 </header>
@@ -38,8 +40,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:24p
 <svg viewBox="0 0 400 490" aria-hidden="true">
   <defs>
     <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#12245c"/><stop offset=".6" stop-color="#3f6fb5"/><stop offset="1" stop-color="#a9cdec"/></linearGradient>
-    <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#b3262b"/><stop offset="1" stop-color="#5e0d14"/></linearGradient>
-    <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#ffe9a8"/><stop offset=".5" stop-color="#eebf5a"/><stop offset="1" stop-color="#ffe19a"/></linearGradient>
+    <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ffd92e"/><stop offset="1" stop-color="#f0b400"/></linearGradient>
+    <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fffef4"/><stop offset="1" stop-color="#fff6cf"/></linearGradient>
     <linearGradient id="coat" x2="1"><stop stop-color="#e0343a"/><stop offset="1" stop-color="#a8131d"/></linearGradient>
     <clipPath id="c"><circle cx="200" cy="180" r="170"/></clipPath>
     <g id="fir">
@@ -99,10 +101,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:24p
 </button>
 
 <div class="row">
-  <button class="btn main" id="ask">Встряхнуть шар</button>
-  <button class="btn" id="copy" disabled>Скопировать</button>
+  <button class="btn main" id="ask">Провести и встряхнуть</button>
 </div>
-<div class="sr" role="status" id="live"></div>
+<div class="m"><b>Сообщения:</b><br><span id="msg">— Предсказание ещё не проведено</span></div></main><div class="sr" role="status" id="live"></div>
 
 <script>
 const list=[
@@ -110,29 +111,29 @@ const list=[
 "Вам встретится идеальный заказчик",
 "Заказчик скажет «как в типовой», и это будет правдой",
 "«Маленькая доработка» и правда окажется маленькой",
-"Акт подпишут в день сдачи, а оплатят ещё раньше",
+"Требования не изменятся до самого релиза",
+"Оценка сроков совпадёт с реальностью",
+"Аналитик и программист поймут друг друга с полуслова",
+"Все вопросы решат за одну встречу, и она будет короткой",
 "Все задачи пройдут тесты с первого раза",
-"Ошибка воспроизведётся сразу, и прямо под отладчиком",
-"В чужом коде найдутся понятные комментарии",
-"Запрос с пятью соединениями взлетит с первого запуска",
-"Нужная процедура уже есть в БСП",
-"Вы откроете свой код пятилетней давности и скажете: «Красиво»",
-"Нетиповая конфигурация обновится без единого конфликта",
-"Реструктуризация закончится раньше, чем остынет кофе",
+"Нужный отчёт уже найдётся в типовой",
+"Обновление пройдёт, и никто ничего не заметит",
 "Обмен не упадёт ни разу за год",
-"Свежая копия базы найдётся ровно тогда, когда нужна",
-"Динамическое обновление пройдёт, и никто ничего не заметит",
+"Права доступа настроятся с первой попытки",
+"Печатная форма уместится ровно на один лист",
+"Загрузка из Excel пройдёт без единой кривой строки",
 "Месяц закроется с первого раза",
 "Остатки сойдутся до копейки",
 "Пользователь пришлёт скриншот всего экрана и текст ошибки",
+"Пользователи прочитают инструкцию и скажут спасибо",
 "Бухгалтер позвонит, просто чтобы сказать спасибо",
-"Никто не проведёт документ задним числом",
-"Экзамен на «Специалиста» сдадите с первой попытки",
+"Акт подпишут в день сдачи, а оплатят ещё раньше",
+"Экзамен 1С вы сдадите с первой попытки",
 "Ставка вырастет, а созвонов станет меньше",
 "31 декабря никто не позвонит по работе"
 ];
 const $=id=>document.getElementById(id);
-const globe=$('globe'),plate=$('plate'),ask=$('ask'),copy=$('copy'),live=$('live');
+const globe=$('globe'),plate=$('plate'),ask=$('ask'),live=$('live');
 let bag=[],current='',busy=false;
 function next(){
   if(!bag.length)bag=list.filter(x=>x!==current);
@@ -181,27 +182,19 @@ if(calm.matches)draw();else requestAnimationFrame(t=>{last=t;step(t)});
 
 function shake(){
   if(busy)return;busy=true;
-  globe.classList.add('shake');live.textContent='';copy.disabled=true;copy.textContent='Скопировать';
+  globe.classList.add('shake');live.textContent='';
   if(!calm.matches){
     stir=7;
     for(const f of flakes){f.w=0;f.vx=rnd(-620,620);f.vy=rnd(-800,350)}
   }
   setTimeout(()=>{
-    current=next();plate.textContent=current;live.textContent=current;
+    current=next();$('msg').textContent='— Предсказание проведено успешно';plate.textContent=current;live.textContent=current;
     globe.classList.remove('shake');
-    ask.textContent='Встряхнуть ещё раз';copy.disabled=false;busy=false;
+    ask.textContent='Провести и встряхнуть';busy=false;
   },1100);
 }
 globe.onclick=ask.onclick=shake;
-copy.onclick=async()=>{
-  const t='Новогодний шар 1Сника: '+current;
-  let ok=false;
-  try{await navigator.clipboard.writeText(t);ok=true}catch(e){
-    const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();
-    ok=document.execCommand('copy');a.remove();
-  }
-  copy.textContent=ok?'Скопировано':'Не удалось скопировать';
-};
+$('x').onclick=()=>{$('msg').textContent=live.textContent='— Закрыть нельзя: Новый год ещё не проведён'};
 </script>
 </body>
 </html>
